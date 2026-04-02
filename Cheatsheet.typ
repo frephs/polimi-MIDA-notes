@@ -482,13 +482,13 @@
   == Asymptotic Analysis ($N -> oo$)
 
   #thm([Asymptotic PEM], [
-    $hat(theta)_N ->_(N->oo) theta^*$ where $theta^*$ min. $overline(cal(J))(theta) = EE[epsilon(t, theta)^2]$.\
+    $hat(theta)_N (s) ->_(N->oo) theta^*$ where $theta^*$ min. $overline(cal(J))(theta) = EE[epsilon(t, theta)^2]$.\
     If $cal(S) in cal(M)$: $theta^* = theta_0$.
   ])
 
   #thm([PEM convergence ($cal(S) in cal(M)$)], [
     $EE[epsilon(t, theta)^2] = lambda^2 + EE[(hat(y)(theta^0) - hat(y)(theta))^2] >= lambda^2$\
-    Equality iff $theta = theta^0$ $=>$ $hat(theta)_N -> theta^0$.
+    Equality iff $theta = theta^0$ $=>$ $hat(theta)_N (s) -> theta^0$.
   ])
 
   #rmk([Innovation form], [
@@ -497,11 +497,17 @@
 
   == Four Cases of PEM Convergence
 
+  #rmk([Definitions], [
+    $cal(S)$: true system, $cal(M)$: model class, $theta^0$: true parameters.\
+    $Delta$: set of global minima of $overline(cal(J))(theta) = EE[epsilon(t, theta)^2]$.\
+    $s$: specific data realization (estimation depends on data).
+  ])
+
   #table(
     columns: (auto, 1fr, 1fr),
     table.header([], [$Delta$ singleton], [$Delta$ not singleton]),
-    [$cal(S) in cal(M)$], [$hat(theta)_N -> theta^0$ (unique)], [One of $Delta$ (over-param.)],
-    [$cal(S) in.not cal(M)$], [$hat(theta)_N -> theta^*$ (best proxy)], [No guarantee],
+    [$cal(S) in cal(M)$], [$hat(theta)_N (s) -> theta^0$ (unique)], [One of $Delta$ (over-param.)],
+    [$cal(S) in.not cal(M)$], [$hat(theta)_N (s) -> theta^*$ (best proxy)], [No guarantee],
   )
 
   == Variance & Confidence
@@ -550,7 +556,7 @@
   #table(
     columns: (auto, 1fr),
     table.header([*Criterion*], [*When to use*]),
-    [FPE/AIC], [When $S in cal(M)$ or prefer flexibility],
+    [FPE/AIC], [When $cal(S) in cal(M)$ or prefer flexibility],
     [MDL], [True system in model class; more conservative],
   )
 
@@ -561,7 +567,7 @@
   #prop([Why tests fail in practice], [
     + *Finite-sample correlation:* Spurious correlations vanish only as $N -> oo$
     + *Estimation error:* $hat(theta)_N != theta^0$ exactly; residuals retain true system structure
-    + *Underspecification:* True system $S in.not cal(M)$; residuals contain lost information
+    + *Underspecification:* True system $cal(S) in.not cal(M)$; residuals contain lost information
     + *Non-stationarity:* Real data violates constant statistics assumption
     + *Multiple comparisons:* Testing $T_max$ lags; expect $approx 0.05 T_max$ false positives
   ])
@@ -587,10 +593,28 @@
   #table(
     columns: (auto, 1fr, auto, auto),
     table.header([*Estimator*], [*Formula*], [*Correct*], [*Consistent*]),
-    [Sample mean], [$hat(mu)_N = 1/N sum y(t)$], [Yes], [Yes],
-    [Sample cov.], [$hat(gamma)_N(tau) = 1/(N-|tau|) sum y(t)y(t+tau)$], [Yes], [Yes],
-    [Alt. cov.], [$hat(gamma)'_N(tau) = 1/N sum (y-hat(mu))(y_tau - hat(mu))$], [Biased], [Yes],
-    [Periodogram], [$hat(Gamma)^"per" = 1/N |sum y(t)e^(-j omega t)|^2$], [Asymp.], [*No*],
+    [Sample mean], [#text(size: 5pt)[$hat(mu)_N = 1/N sum_(t=1)^N y(t)$]], [Yes], [Yes],
+    [Sample cov.],
+    [#text(size: 3.8pt)[$hat(gamma)_N(tau) = 1/(N-|tau|) sum_(t=1)^(N-|tau|) (y(t)-hat(mu)_N)(y(t+|tau|)-hat(mu)_N)$]],
+    [Yes],
+    [Yes],
+
+    [Alt. cov.],
+    [#text(size: 4pt)[$hat(gamma)'_N(tau) = 1/N sum_(t=1)^(N-|tau|) (y(t)-hat(mu)_N)(y(t+|tau|)-hat(mu)_N)$]],
+    [Biased],
+    [Yes],
+
+    [Sample spec. den.],
+    [#text(size: 5pt)[$hat(Gamma)_N(omega) = 1/(2 pi) sum_(tau=-(N-1))^(N-1) hat(gamma)_N(tau) e^(-j omega tau)$]],
+    [Asympt],
+    [*No*],
+
+    [DFT.], [#text(size: 5pt)[$hat(Gamma)_N(omega) = 1/(N) sum_(t = 0)^(N-1) abs(y(t) e^(-j omega t))^2$]], [No], [Yes],
+
+    [Periodogram],
+    [#text(size: 5pt)[$hat(Gamma)_N^("per")(omega) = 1/N |sum_(t=1)^N y(t)e^(-j omega t)|^2$]],
+    [No],
+    [*No*],
   )
   #rmk([Alt. covariance guarantee], [
     $hat(gamma)'_N(tau)$ biased but guarantees positive semidefinite Toeplitz matrix (useful for factorization).

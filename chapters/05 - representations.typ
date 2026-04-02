@@ -22,7 +22,20 @@ $Gamma(omega) = sum_(-infinity)^(+infinity) gamma_y(t) e^(-j omega tau)$
   Reliable forecasts are based on unique representations.
   It is possible to represent a class of equivalent SP in different representations, but for each of them there are infinitely many representations $W(z)$, $e(t)$ that produce a specific given $y(t)$ as outcome.
 
+  Some cases follow:
+
+  Cases:
+
+  - $y(t) = W(z) e(t)$
+  1. $y(t) = W(z) alpha / alpha e(t)$
+  2. $y(t) = W(z) z^n / z^n e(t)$
+  3. $y(t) = W(z) (z-p) / (z-p) e(t), p in CC, abs(p) < 1$
+  4. $y(t) = W(z) 1 / q (z-q) / (z-1 / q) e(t), q in CC, abs(q) > 1$
+
+  Which is dimostrably equivalent at output level.
+
   The table below shows four sources of redundancy in representing the same output process:
+  Examples in the last column are non-canonical transfer functions that require the corresponding transformation.
 
   #figure(
     table(
@@ -63,6 +76,37 @@ $Gamma(omega) = sum_(-infinity)^(+infinity) gamma_y(t) e^(-j omega tau)$
       text(size: 8pt, [$G(z)e(t) = (z-q)/(z-1/q) e(t) \ tilde WN(0, q^2 lambda^2)$]),
     ),
     caption: [Sources of redundancy in process representation. All transformations preserve output $y(t)$.],
+  )
+
+  #figure(
+    table(
+      columns: (auto, 2.5fr, 2fr, 2fr),
+      align: (center, left, left, left),
+      stroke: 0.5pt,
+
+      [*Case*], [*Full non-canonical $y(t)$*], [*New $tilde(W)(z)$*], [*New $tilde(e)(t)$*],
+
+      [1],
+      text(size: 8pt, [$y(t) = (2(1 + 0.3z^(-1)) / (1 - 0.4z^(-1))) e(t)$]),
+      text(size: 8pt, [$tilde(W)(z) = (1 + 0.3z^(-1)) / (1 - 0.4z^(-1))$]),
+      text(size: 8pt, [$tilde(e)(t) = 2 e(t), \ tilde(e) tilde WN(0, 4 lambda^2)$]),
+
+      [2],
+      text(size: 8pt, [$y(t) = (z^2(1 + 0.3z^(-1)) / (1 - 0.4z^(-1))) e(t)$]),
+      text(size: 8pt, [$tilde(W)(z) = (1 + 0.3z^(-1)) / (1 - 0.4z^(-1))$]),
+      text(size: 8pt, [$tilde(e)(t) = e(t-2), \ tilde(e) tilde WN(0, lambda^2)$]),
+
+      [3],
+      text(size: 8pt, [$y(t) = ((z-0.4)(1 + 0.3z^(-1)) / ((z-0.4)(1 - 0.4z^(-1)))) e(t)$]),
+      text(size: 8pt, [$tilde(W)(z) = (1 + 0.3z^(-1)) / (1 - 0.4z^(-1))$]),
+      text(size: 8pt, [$tilde(e)(t) = e(t)$]),
+
+      [4],
+      text(size: 8pt, [$y(t) = W_1(z) (z-q) e(t), \ |q|>1$]),
+      text(size: 8pt, [$tilde(W)(z) = W_1(z) (z - 1/q)$]),
+      text(size: 8pt, [$tilde(e)(t) = G(z)e(t), \ G(z) = (z-q)/(z-1/q)$]),
+    ),
+    caption: [Examples of full non-canonical representations and the corresponding canonicalizing transforms.],
   )
 
 

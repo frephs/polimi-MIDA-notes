@@ -81,7 +81,7 @@ Some of the most common non parametric estimators are:
   ]
 ]
 #properties-box(title: "Sample spectral density")[
-  $ hat(Gamma)_N (omega) = 1 / (2 pi) sum_(tau = -(N - 1))^(N - 1) hat(R)_N (tau) e^(-j omega tau) $
+  $ hat(Gamma)_N (omega) = 1 / (2 pi) sum_(tau = -(N - 1))^(N - 1) hat(gamma)_N (tau) e^(-j omega tau) $
   Here we have two sources of approximation:
   + the approximation of the estimatator covariance function $hat(gamma)_N (tau)$. This makes the sample spectral density an *indirect estimator* of the spectrum $Gamma^* (omega)$.
   + the approximation of the Fourier transform considering only a finite number of samples.
